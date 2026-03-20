@@ -1,6 +1,6 @@
 -- Selecciona todos los campos de la tabla customers para aquellos clientes que vivan exactamente en la ciudad de 'sao paulo'.
-SELECT * FROM customers c WHERE c.customer_city = 'sao paulo'
 
+SELECT * FROM customers c WHERE c.customer_city = 'sao paulo'
 
 -- Muestra el product_id, la categoría y el peso (product_weight_g) de los productos que pesen más de 10,000 gramos (10kg). Ordena el resultado de mayor a menor peso.
 
@@ -26,15 +26,18 @@ JOIN product_category_name_translation t2 ON t1.product_category_name = t2.produ
 
 -- Une las tablas orders y customers para mostrar el order_id y el customer_city de cada compra.
 
-
+SELECT t1.order_id, t2.customer_city FROM orders t1
+JOIN customers t2 ON t1.customer_id = t2.customer_city 
 
 --Lista todos los seller_id junto con su latitud y longitud, uniendo la tabla sellers con geolocation a través del código postal.
 
-
+SELECT t1.seller_id, t2.geolocation_lat, t2.geolocation_lng FROM sellers t1
+JOIN geolocation t2 ON t1.seller_zip_code_prefix = t2.geolocation_zip_code_prefix
 
 -- Muestra una lista de todos los estados (customer_state) junto con la cantidad de clientes que tiene cada uno. Ordena la lista de mayor a menor según el número de clientes.
 
-
+SELECT c.customer_state,count( c.customer_id) AS total FROM customers c 
+GROUP BY customer_state ORDER BY count (customer_id) DESC 
 
 -- Selecciona el product_id y el volumen en centímetros cúbicos (multiplicando largo, ancho y alto) de los 10 productos con mayor volumen de la tabla products.
 
