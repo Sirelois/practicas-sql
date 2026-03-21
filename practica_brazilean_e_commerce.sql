@@ -67,3 +67,45 @@ GROUP BY customer_state ORDER BY count (customer_id) DESC
 
 -- Cuenta cuántas reseñas (order_reviews) tienen una puntuación (review_score) de 5,
 -- pero no dejaron ningún mensaje escrito (el campo review_comment_message está vacío o es nulo).
+
+
+--Usa un CTE para unir products con product_category_name_translation }
+--y mostrar el nombre original y el traducido.
+--👉 Extra: cuenta cuántos productos hay por cada categoría traducida.
+
+WITH  traduccion as(
+SELECT t1.product_category_name, t2.product_category_name_english
+FROM products t1
+JOIN product_category_name_translation t2 ON t1.product_category_name =
+t2.product_category_name
+)
+SELECT count(product_category_name )AS productos_categoria, product_category_name  FROM traduccion 
+GROUP BY product_category_name 
+
+
+--Haz un CTE que liste los distintos payment_type de la tabla order_payments 
+--y cuántas veces se usó cada uno.
+
+WITH tipos_pago AS (
+SELECT payment_type, order_id  FROM order_payments 
+)
+
+SELECT count (order_id) AS total, payment_type FROM tipos_pago GROUP BY payment_type 
+
+
+--Promedio de cuotas por tipo de pago  
+--Con un CTE calcula el promedio de payment_installments agrupado por payment_type.
+
+WITH cuotas as(
+SELECT payment_installments, payment_type FROM order_payments op 
+
+)
+SELECT payment_type, avg (payment_installments ) AS promedio_cuotas FROM cuotas GROUP BY payment_type
+
+--Une orders con order_reviews en un CTE y calcula el promedio de review_score por cada order_status.
+
+WITH promedio AS (
+SELECT t1.review_score, t2.order_status FROM order_reviews t1 
+JOIN orders t2 ON t1.order_id  = t2.order_id 
+)
+SELECT avg(review_score), ORDER_status FROM promedio GROUP BY order_status  
